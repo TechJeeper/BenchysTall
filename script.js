@@ -1,5 +1,6 @@
 const BENCHY_HEIGHT_MM = 48;
 const MAX_HEIGHT_MM = 3000;
+const BENCHY_IMAGE_URL = 'https://www.3dbenchy.com/wp-content/uploads/2018/01/3DBenchy-LowPoly-Wireframe-Dark-Side-view-3DBenchy.com_-1024x845.png';
 
 const metricFields = document.querySelector('#metric-fields');
 const imperialFields = document.querySelector('#imperial-fields');
@@ -38,14 +39,11 @@ function renderStack(count) {
     const boat = document.createElement('div');
     boat.className = 'stack-boat';
     boat.style.height = `${height}%`;
-    const svg = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
-    svg.setAttribute('viewBox', '0 0 120 96');
-    svg.setAttribute('preserveAspectRatio', 'none');
-    svg.style.height = `${100 * boatHeight / height}%`;
-    const use = document.createElementNS('http://www.w3.org/2000/svg', 'use');
-    use.setAttribute('href', '#benchy');
-    svg.append(use);
-    boat.append(svg);
+    const image = document.createElement('img');
+    image.src = BENCHY_IMAGE_URL;
+    image.alt = '';
+    image.setAttribute('aria-hidden', 'true');
+    boat.append(image);
     boatStack.append(boat);
   }
 
