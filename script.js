@@ -43,6 +43,7 @@ function renderStack(count) {
     image.src = BENCHY_IMAGE_URL;
     image.alt = '';
     image.setAttribute('aria-hidden', 'true');
+    image.style.height = `${100 * boatHeight / height}%`;
     boat.append(image);
     boatStack.append(boat);
   }
